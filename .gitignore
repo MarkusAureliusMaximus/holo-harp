@@ -1,0 +1,55 @@
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# Bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+.cache/
+
+# Packaging / build
+build/
+dist/
+eggs/
+.eggs/
+*.egg-info/
+*.egg
+sdist/
+wheels/
+
+# Logs, temp, editor
+*.log
+logs/
+tmp/
+temp/
+.DS_Store
+Thumbs.db
+*.swp
+*~
+
+# Local secrets / machine-specific config (keep the default settings.yaml)
+.env
+.env.*
+config/local.yaml
+config/settings.local.yaml
+config/stereo_calibration.yaml
+
+# Runtime data the app writes
+saves/
+*.db
+*.sqlite
+*.sqlite3
+attachments/
+backups/

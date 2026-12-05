@@ -1,0 +1,130 @@
+# Holo Playground settings
+# Camera frames stay on this computer. Nothing in this file points at a server.
+
+camera:
+  # Typical setup: 0 = laptop's built-in webcam, 1 and 2 = extra USB cameras (for example Logitech C920 / C922).
+  index: 1
+  width: 1280
+  height: 720
+  fps: 30
+  mirror: true
+  # Most USB webcams only reach 30 fps at 720p when they send MJPG.
+  mjpg: true
+
+stereo:
+  # Second camera for real 3D. null turns it off. Press s in the game to calibrate.
+  enabled: true
+  secondary_index: 2
+  calibration_file: config/stereo_calibration.yaml
+  fov_deg: 78            # Logitech C920/C922 diagonal field of view
+  max_skew_ms: 40        # frames further apart than this are not paired
+  max_reprojection_px: 40
+  hand_samples: 60       # quick setup: hand views to collect
+  board_cols: 8          # precise setup: inner corners of the printed board
+  board_rows: 5
+  square_mm: 25          # measure a printed square and put the real size here
+  board_views: 15
+
+tracking:
+  max_hands: 2
+  # Lower than v1 (0.7) so a grainy or dim webcam still finds hands.
+  min_detection_confidence: 0.5
+  min_presence_confidence: 0.5
+  min_tracking_confidence: 0.5
+  # MediaPipe runs on a copy this wide. Faster, and the model works at low res anyway.
+  inference_width: 640
+  # One Euro smoothing. Raise smooth_min_cutoff for less lag, lower it for less shake.
+  smoothing: true
+  smooth_min_cutoff: 1.4
+  smooth_beta: 0.015
+  # Keep a hand alive this long (seconds) when the camera loses it for a moment.
+  dropout_grace: 0.15
+  match_distance: 0.22
+
+lighting:
+  auto: true
+  target_brightness: 115
+  low_light: 95
+  too_dark: 35
+  clahe: true
+  flat_contrast: 38
+  boost_display: true
+
+gestures:
+  # Pinch is the 3D thumb-to-index distance divided by palm length.
+  # Lower pinch_on_ratio = fingers must be closer. Gap between on and off stops flicker.
+  pinch_on_ratio: 0.30
+  pinch_off_ratio: 0.45
+  # The flat on-screen distance must also be under this (blocks twisted-hand false pinches).
+  pinch_2d_max_ratio: 0.45
+  # Frames the pinch must be held before it counts, and released before it ends.
+  pinch_hold_frames: 2
+  pinch_release_frames: 2
+  # A new pinch can't start while the palm is this edge-on (0 = edge-on, 1 = facing camera).
+  edge_on_visibility: 0.22
+  # Pixel fallback, used only when a hand has no size-aware pinch.
+  pinch_threshold: 40
+
+ui:
+  start_screen: menu      # menu, harp, air, bubbles, paint
+  kids_mode: false
+  fullscreen: false
+  dwell_seconds: 1.1
+  home_dwell_seconds: 1.4
+
+hologram:
+  particle_count: 18
+  bloom_scale: 0.5
+  fingertip_trails: true
+  show_skeleton: true
+
+audio:
+  enabled: true
+  volume: 0.35
+
+harp:
+  # One octave of C major. Challenge songs use only these notes.
+  notes: [C4, D4, E4, F4, G4, A4, B4, C5]
+  # Kids harp: pentatonic, so any swipe sounds nice.
+  kids_notes: [C4, D4, E4, G4, A4, C5]
+  cooldown: 0.16
+  min_sweep: 8
+  max_gap: 0.25
+
+depth:
+  # Air press: push a fingertip toward the camera to press or pluck.
+  poke_enabled: true
+  poke_mm_stereo: 40
+  poke_mm_mono: 60
+  poke_window: 0.25
+  poke_cooldown: 0.35
+  # Depth Bubbles learn your reach; these are the starting near/far distances.
+  range_auto: true
+  near_mm: 350
+  far_mm: 750
+  layer_tolerance: 0.35
+
+lab:
+  orbs: 6
+  anaglyph: false
+
+air:
+  # Both hands must pinch to make a string. false = old one-hand pinch-and-drag.
+  require_two_hands: true
+  snap_length: 30
+  max_strings: 12
+  min_length: 48
+  grab_radius: 58
+  cooldown: 0.18
+
+bubbles:
+  round_seconds: 60
+  kids_round_seconds: 90
+
+paint:
+  fade_seconds: 10
+  kids_fade_seconds: 6
+  max_points: 4000
+
+progress:
+  file: saves/progress.json
